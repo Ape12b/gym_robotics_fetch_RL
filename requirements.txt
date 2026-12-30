@@ -6,3 +6,4 @@ scipy
 wandb
 ipykernel
 gymnasium-robotics
+torch>=2.6
