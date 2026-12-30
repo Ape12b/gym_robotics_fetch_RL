@@ -804,7 +804,12 @@ if __name__ == "__main__":
         if success_rate > best_success_rate:
             best_success_rate = success_rate
             print(f"** Epoch {epoch+1}: New best model saved with success rate: {best_success_rate:.2f} **")
-            torch.save(agent.actor.state_dict(), f"{model_save_dir}/actor_best.pth")
+            torch.save({
+                "format_version": 1,
+                "actor_state_dict": agent.actor.state_dict(),
+                "obs_mean": torch.as_tensor(agent.obs_normalizer.mean.copy()),
+                "obs_std": torch.as_tensor(agent.obs_normalizer.std.copy()),
+            }, f"{model_save_dir}/actor_best.pth")
 
         print(f"Epoch: {epoch+1}/{config['n_epochs']} | Success Rate: {success_rate:.2f}")
         wandb.log({"epoch": epoch, "success_rate": success_rate}, step=total_updates)
